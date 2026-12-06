@@ -2,7 +2,7 @@
 
 A potion mixing game made for my sister as a gift (this was made exactly to her standards and she called it perfect and said that will be working on finding all 500 different potions, so I'd call this a win)
 
-**Play it here:** [Dr.Lina's Lab]()
+**Play it here:** [Dr.Lina's Lab](https://myxghty.github.io/panda/)
 
 ## How it works
 The whole game is just html, javascript and css. Javascript holds the game logic (pouring, mixing, the potion book), css takes care of how eveything looks and moves (layouts, colors and animations) and at last html is the room and everything inside it (cabinets, jars, cauldron, cat, the monster). That's it.

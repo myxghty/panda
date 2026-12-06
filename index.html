@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Lina's Lab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="room">
+    <!-- The floor runs along the bottom of the whole room -->
+    <div class="floor" aria-hidden="true"></div>
+    <div class="carpet" aria-hidden="true"></div>
+
+    <header class="room-top">
+      <h1>🧪 Dr. Lina's Lab</h1>
+      <button id="bookBtn">📖 Potion Book <span id="bookCount">0</span></button>
+    </header>
+
+
+    <!-- On the wall: two white cabinets (the ingredients live inside) and a sunset window -->
+    <div class="upper-wall">
+      <div class="wall-cabinet">
+        <div class="wc-crown"></div>
+        <div class="wc-inside"><div id="shelfLeft" class="jar-shelf"></div></div>
+      </div>
+
+      <div class="window" aria-label="A window showing a sunset">
+        <svg viewBox="0 0 240 200" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="sunsetSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5b3a9a"/>
+              <stop offset="0.45" stop-color="#e0609a"/>
+              <stop offset="0.8" stop-color="#ff9a5a"/>
+              <stop offset="1" stop-color="#ffc46b"/>
+            </linearGradient>
+            <radialGradient id="sunGlow">
+              <stop offset="0" stop-color="#fff1a8" stop-opacity="0.9"/>
+              <stop offset="1" stop-color="#ffb35a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="240" height="200" fill="url(#sunsetSky)"/>
+          <circle cx="120" cy="150" r="70" fill="url(#sunGlow)"/>
+          <circle class="sun" cx="120" cy="150" r="32" fill="#ffd86b"/>
+          <!-- clouds -->
+          <g fill="#ffc2d6" opacity="0.85">
+            <ellipse class="cloud c1" cx="60" cy="60" rx="34" ry="9"/>
+            <ellipse class="cloud c2" cx="180" cy="44" rx="28" ry="7"/>
+            <ellipse class="cloud c1" cx="190" cy="88" rx="22" ry="6"/>
+          </g>
+          <!-- birds -->
+          <g fill="none" stroke="#4a2f6b" stroke-width="2" stroke-linecap="round">
+            <path d="M70 100 q 5 -5 10 0 q 5 -5 10 0"/>
+            <path d="M96 88 q 4 -4 8 0 q 4 -4 8 0"/>
+          </g>
+          <!-- hills -->
+          <path d="M0 160 C 40 130, 80 140, 120 158 C 160 140, 200 128, 240 150 L 240 200 L 0 200 Z" fill="#7a3f86"/>
+          <path d="M0 178 C 50 160, 100 172, 140 182 C 180 168, 220 162, 240 172 L 240 200 L 0 200 Z" fill="#4a2a63"/>
+        </svg>
+        <div class="window-bars" aria-hidden="true"><span></span><span></span></div>
+        <div class="window-sill" aria-hidden="true"></div>
+      </div>
+
+      <div class="wall-cabinet">
+        <div class="wc-crown"></div>
+        <div class="wc-inside"><div id="shelfRight" class="jar-shelf"></div></div>
+      </div>
+
+    </div>
+
+    <!-- Big cabinets on both sides of the room, full of decorative potions -->
+    <div class="tall-cabinet left" aria-hidden="true">
+      <div class="wc-crown"></div>
+      <div class="tall-inside">
+        <div class="tall-shelf"><svg class="dpot" viewBox="0 0 40 70" width="29" height="50"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="7" y="20" width="26" height="48" rx="7" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="10" y="38" width="20" height="27" rx="5" fill="#c58bff"/><rect x="11" y="25" width="4" height="16" rx="2" fill="#fff" opacity=".85"/></svg><svg class="dpot" viewBox="0 0 30 60" width="24" height="48"><path d="M15,4 Q21,13 15,18 Q9,13 15,4 Z" fill="#ffd166" stroke="#ff9f68" stroke-width="2"/><rect x="8" y="20" width="14" height="36" rx="3" fill="#fff6e0" stroke="#5a4580" stroke-width="2.5"/></svg><svg class="dpot" viewBox="0 0 40 70" width="42" height="74"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="16" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><circle cx="20" cy="46" r="19" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><path d="M4,48 A16,16 0 0 0 36,48 Z" fill="#ff9f68"/><rect x="8" y="36" width="4" height="10" rx="2" fill="#fff" opacity=".85"/></svg></div>
+        <div class="tall-shelf"><svg class="dpot" viewBox="0 0 40 70" width="29" height="50"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="5" y="22" width="30" height="46" rx="5" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="8" y="34" width="24" height="31" rx="3" fill="#7be0a2"/><rect x="10" y="40" width="20" height="12" rx="2" fill="#fffbe8" stroke="#5a4580" stroke-width="1.5"/></svg><svg class="dpot" viewBox="0 0 50 56" width="46" height="52"><circle cx="25" cy="24" r="19" fill="#d9c8ff" stroke="#5a4580" stroke-width="2.5"/><circle cx="19" cy="18" r="5" fill="#fff" opacity=".8"/><path d="M10,44 L40,44 L36,54 L14,54 Z" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2.5"/></svg><svg class="dpot" viewBox="0 0 40 70" width="29" height="50"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="16" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><circle cx="20" cy="46" r="19" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><path d="M4,48 A16,16 0 0 0 36,48 Z" fill="#7be0a2"/><rect x="8" y="36" width="4" height="10" rx="2" fill="#fff" opacity=".85"/></svg></div>
+        <div class="tall-shelf"><svg class="dpot" viewBox="0 0 40 70" width="42" height="74"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="13" y="9" width="14" height="59" rx="7" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="15.5" y="36" width="9" height="29" rx="4.5" fill="#ff8fc8"/><rect x="16" y="14" width="4" height="14" rx="2" fill="#fff" opacity=".85"/></svg><svg class="dpot" viewBox="0 0 50 50" width="46" height="46"><rect x="4" y="34" width="42" height="12" rx="2" fill="#9b7bff" stroke="#4a3470" stroke-width="2.5"/><rect x="8" y="22" width="36" height="12" rx="2" fill="#ff8fc8" stroke="#4a3470" stroke-width="2.5"/><rect x="5" y="10" width="38" height="12" rx="2" fill="#7be0a2" stroke="#4a3470" stroke-width="2.5"/></svg><svg class="dpot" viewBox="0 0 40 70" width="42" height="74"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="5" y="22" width="30" height="46" rx="5" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="8" y="34" width="24" height="31" rx="3" fill="#ff8fc8"/><rect x="10" y="40" width="20" height="12" rx="2" fill="#fffbe8" stroke="#5a4580" stroke-width="1.5"/></svg><svg class="dpot" viewBox="0 0 40 70" width="29" height="50"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="5" y="22" width="30" height="46" rx="5" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="8" y="34" width="24" height="31" rx="3" fill="#c58bff"/><rect x="10" y="40" width="20" height="12" rx="2" fill="#fffbe8" stroke="#5a4580" stroke-width="1.5"/></svg></div>
+        <div class="tall-shelf"><svg class="dpot" viewBox="0 0 40 70" width="32" height="56"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="16" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><circle cx="20" cy="46" r="19" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><path d="M4,48 A16,16 0 0 0 36,48 Z" fill="#ff6f91"/><rect x="8" y="36" width="4" height="10" rx="2" fill="#fff" opacity=".85"/></svg><svg class="dpot" viewBox="0 0 50 50" width="46" height="46"><rect x="4" y="34" width="42" height="12" rx="2" fill="#9b7bff" stroke="#4a3470" stroke-width="2.5"/><rect x="8" y="22" width="36" height="12" rx="2" fill="#ff8fc8" stroke="#4a3470" stroke-width="2.5"/><rect x="5" y="10" width="38" height="12" rx="2" fill="#7be0a2" stroke="#4a3470" stroke-width="2.5"/></svg><svg class="dpot" viewBox="0 0 40 70" width="42" height="74"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="5" y="22" width="30" height="46" rx="5" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="8" y="34" width="24" height="31" rx="3" fill="#9b7bff"/><rect x="10" y="40" width="20" height="12" rx="2" fill="#fffbe8" stroke="#5a4580" stroke-width="1.5"/></svg></div>
+        <div class="tall-shelf"><svg class="dpot" viewBox="0 0 40 70" width="29" height="50"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="5" y="22" width="30" height="46" rx="5" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="8" y="34" width="24" height="31" rx="3" fill="#6fd3ff"/><rect x="10" y="40" width="20" height="12" rx="2" fill="#fffbe8" stroke="#5a4580" stroke-width="1.5"/></svg><svg class="dpot" viewBox="0 0 40 70" width="29" height="50"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="7" y="20" width="26" height="48" rx="7" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="10" y="38" width="20" height="27" rx="5" fill="#ff9f68"/><rect x="11" y="25" width="4" height="16" rx="2" fill="#fff" opacity=".85"/></svg><svg class="dpot" viewBox="0 0 40 70" width="42" height="74"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="5" y="22" width="30" height="46" rx="5" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="8" y="34" width="24" height="31" rx="3" fill="#9b7bff"/><rect x="10" y="40" width="20" height="12" rx="2" fill="#fffbe8" stroke="#5a4580" stroke-width="1.5"/></svg></div>
+        <div class="tall-shelf"><svg class="dpot" viewBox="0 0 40 70" width="39" height="68"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="5" y="22" width="30" height="46" rx="5" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="8" y="34" width="24" height="31" rx="3" fill="#7be0a2"/><rect x="10" y="40" width="20" height="12" rx="2" fill="#fffbe8" stroke="#5a4580" stroke-width="1.5"/></svg><svg class="dpot" viewBox="0 0 40 70" width="39" height="68"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="13" y="9" width="14" height="59" rx="7" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="15.5" y="36" width="9" height="29" rx="4.5" fill="#ff9f68"/><rect x="16" y="14" width="4" height="14" rx="2" fill="#fff" opacity=".85"/></svg><svg class="dpot" viewBox="0 0 40 70" width="35" height="62"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="5" y="22" width="30" height="46" rx="5" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="8" y="34" width="24" height="31" rx="3" fill="#5be3c9"/><rect x="10" y="40" width="20" height="12" rx="2" fill="#fffbe8" stroke="#5a4580" stroke-width="1.5"/></svg></div>
+      </div>
+      <div class="tall-drawers"><span></span><span></span></div>
+      <div class="tall-feet"><i></i><i></i></div>
+    </div>
+
+    <div class="tall-cabinet right" aria-hidden="true">
+      <div class="wc-crown"></div>
+      <div class="tall-inside">
+        <div class="tall-shelf"><svg class="dpot" viewBox="0 0 40 70" width="32" height="56"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="7" y="20" width="26" height="48" rx="7" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="10" y="38" width="20" height="27" rx="5" fill="#6fd3ff"/><rect x="11" y="25" width="4" height="16" rx="2" fill="#fff" opacity=".85"/></svg><svg class="dpot" viewBox="0 0 50 56" width="46" height="52"><circle cx="25" cy="24" r="19" fill="#d9c8ff" stroke="#5a4580" stroke-width="2.5"/><circle cx="19" cy="18" r="5" fill="#fff" opacity=".8"/><path d="M10,44 L40,44 L36,54 L14,54 Z" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2.5"/></svg><svg class="dpot" viewBox="0 0 40 70" width="35" height="62"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="5" y="22" width="30" height="46" rx="5" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="8" y="34" width="24" height="31" rx="3" fill="#5be3c9"/><rect x="10" y="40" width="20" height="12" rx="2" fill="#fffbe8" stroke="#5a4580" stroke-width="1.5"/></svg></div>
+        <div class="tall-shelf"><svg class="dpot" viewBox="0 0 40 70" width="42" height="74"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="13" y="9" width="14" height="59" rx="7" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="15.5" y="36" width="9" height="29" rx="4.5" fill="#ffd166"/><rect x="16" y="14" width="4" height="14" rx="2" fill="#fff" opacity=".85"/></svg><svg class="dpot" viewBox="0 0 40 70" width="39" height="68"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="16" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><circle cx="20" cy="46" r="19" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><path d="M4,48 A16,16 0 0 0 36,48 Z" fill="#ff6f91"/><rect x="8" y="36" width="4" height="10" rx="2" fill="#fff" opacity=".85"/></svg><svg class="dpot" viewBox="0 0 40 70" width="32" height="56"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="7" y="20" width="26" height="48" rx="7" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="10" y="38" width="20" height="27" rx="5" fill="#ff9f68"/><rect x="11" y="25" width="4" height="16" rx="2" fill="#fff" opacity=".85"/></svg><svg class="dpot" viewBox="0 0 40 70" width="29" height="50"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="13" y="9" width="14" height="59" rx="7" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="15.5" y="36" width="9" height="29" rx="4.5" fill="#c58bff"/><rect x="16" y="14" width="4" height="14" rx="2" fill="#fff" opacity=".85"/></svg></div>
+        <div class="tall-shelf"><svg class="dpot" viewBox="0 0 40 70" width="42" height="74"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="16" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><circle cx="20" cy="46" r="19" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><path d="M4,48 A16,16 0 0 0 36,48 Z" fill="#ff6f91"/><rect x="8" y="36" width="4" height="10" rx="2" fill="#fff" opacity=".85"/></svg><svg class="dpot" viewBox="0 0 40 70" width="35" height="62"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><path d="M14,9 L26,9 L26,30 L37,62 Q38,68 32,68 L8,68 Q2,68 3,62 L14,30 Z" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><path d="M9,46 L31,46 L35,62 Q35,65 32,65 L8,65 Q5,65 5,62 Z" fill="#ff9f68"/><rect x="15" y="18" width="4" height="12" rx="2" fill="#fff" opacity=".85"/></svg><svg class="dpot" viewBox="0 0 40 70" width="42" height="74"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="5" y="22" width="30" height="46" rx="5" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="8" y="34" width="24" height="31" rx="3" fill="#5be3c9"/><rect x="10" y="40" width="20" height="12" rx="2" fill="#fffbe8" stroke="#5a4580" stroke-width="1.5"/></svg><svg class="dpot" viewBox="0 0 40 70" width="29" height="50"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="13" y="9" width="14" height="59" rx="7" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="15.5" y="36" width="9" height="29" rx="4.5" fill="#9b7bff"/><rect x="16" y="14" width="4" height="14" rx="2" fill="#fff" opacity=".85"/></svg></div>
+        <div class="tall-shelf"><svg class="dpot" viewBox="0 0 40 70" width="29" height="50"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="13" y="9" width="14" height="59" rx="7" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="15.5" y="36" width="9" height="29" rx="4.5" fill="#9b7bff"/><rect x="16" y="14" width="4" height="14" rx="2" fill="#fff" opacity=".85"/></svg><svg class="dpot" viewBox="0 0 40 70" width="35" height="62"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><path d="M14,9 L26,9 L26,30 L37,62 Q38,68 32,68 L8,68 Q2,68 3,62 L14,30 Z" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><path d="M9,46 L31,46 L35,62 Q35,65 32,65 L8,65 Q5,65 5,62 Z" fill="#5be3c9"/><rect x="15" y="18" width="4" height="12" rx="2" fill="#fff" opacity=".85"/></svg><svg class="dpot" viewBox="0 0 40 70" width="29" height="50"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="13" y="9" width="14" height="59" rx="7" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="15.5" y="36" width="9" height="29" rx="4.5" fill="#ff9f68"/><rect x="16" y="14" width="4" height="14" rx="2" fill="#fff" opacity=".85"/></svg></div>
+        <div class="tall-shelf"><svg class="dpot" viewBox="0 0 40 70" width="42" height="74"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><path d="M14,9 L26,9 L26,30 L37,62 Q38,68 32,68 L8,68 Q2,68 3,62 L14,30 Z" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><path d="M9,46 L31,46 L35,62 Q35,65 32,65 L8,65 Q5,65 5,62 Z" fill="#6fd3ff"/><rect x="15" y="18" width="4" height="12" rx="2" fill="#fff" opacity=".85"/></svg><svg class="dpot" viewBox="0 0 50 50" width="46" height="46"><rect x="4" y="34" width="42" height="12" rx="2" fill="#9b7bff" stroke="#4a3470" stroke-width="2.5"/><rect x="8" y="22" width="36" height="12" rx="2" fill="#ff8fc8" stroke="#4a3470" stroke-width="2.5"/><rect x="5" y="10" width="38" height="12" rx="2" fill="#7be0a2" stroke="#4a3470" stroke-width="2.5"/></svg><svg class="dpot" viewBox="0 0 40 70" width="32" height="56"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="7" y="20" width="26" height="48" rx="7" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="10" y="38" width="20" height="27" rx="5" fill="#ffd166"/><rect x="11" y="25" width="4" height="16" rx="2" fill="#fff" opacity=".85"/></svg></div>
+        <div class="tall-shelf"><svg class="dpot" viewBox="0 0 40 70" width="39" height="68"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="7" y="20" width="26" height="48" rx="7" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="10" y="38" width="20" height="27" rx="5" fill="#c58bff"/><rect x="11" y="25" width="4" height="16" rx="2" fill="#fff" opacity=".85"/></svg><svg class="dpot" viewBox="0 0 40 70" width="32" height="56"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="13" y="9" width="14" height="59" rx="7" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="15.5" y="36" width="9" height="29" rx="4.5" fill="#9b7bff"/><rect x="16" y="14" width="4" height="14" rx="2" fill="#fff" opacity=".85"/></svg><svg class="dpot" viewBox="0 0 40 70" width="42" height="74"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="13" y="9" width="14" height="59" rx="7" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="15.5" y="36" width="9" height="29" rx="4.5" fill="#c58bff"/><rect x="16" y="14" width="4" height="14" rx="2" fill="#fff" opacity=".85"/></svg><svg class="dpot" viewBox="0 0 40 70" width="39" height="68"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><path d="M14,9 L26,9 L26,30 L37,62 Q38,68 32,68 L8,68 Q2,68 3,62 L14,30 Z" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><path d="M9,46 L31,46 L35,62 Q35,65 32,65 L8,65 Q5,65 5,62 Z" fill="#6fd3ff"/><rect x="15" y="18" width="4" height="12" rx="2" fill="#fff" opacity=".85"/></svg></div>
+      </div>
+      <div class="tall-drawers"><span></span><span></span></div>
+      <div class="tall-feet"><i></i><i></i></div>
+    </div>
+
+    <!-- On the floor: the cauldron... -->
+    <div class="cauldron-area">
+      <!-- A sleepy cat napping on a cushion behind the cauldron -->
+      <div class="cat-nap" aria-hidden="true">
+        <span class="zz z1">z</span><span class="zz z2">z</span><span class="zz z3">Z</span>
+        <svg viewBox="0 0 170 110" width="170" height="110">
+          <ellipse cx="85" cy="92" rx="78" ry="16" fill="#b48ad9" stroke="#5a3d85" stroke-width="3"/>
+          <ellipse cx="85" cy="85" rx="74" ry="15" fill="#dcc4ff" stroke="#5a3d85" stroke-width="3"/>
+          <g class="cat-breathe">
+            <!-- tail wrapped around the front -->
+            <path d="M140,70 Q158,92 112,92 Q74,94 56,86" fill="none" stroke="#5a4580" stroke-width="15" stroke-linecap="round"/>
+            <path d="M140,70 Q158,92 112,92 Q74,94 56,86" fill="none" stroke="#f6ece2" stroke-width="9" stroke-linecap="round"/>
+            <!-- body -->
+            <ellipse cx="96" cy="62" rx="50" ry="27" fill="#f6ece2" stroke="#5a4580" stroke-width="3"/>
+            <path d="M84,37 Q90,48 100,36" fill="none" stroke="#f2c49b" stroke-width="6" stroke-linecap="round"/>
+            <path d="M108,37 Q114,50 124,40" fill="none" stroke="#f2c49b" stroke-width="6" stroke-linecap="round"/>
+            <path d="M128,44 Q132,56 142,52" fill="none" stroke="#f2c49b" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <!-- head, tucked down -->
+          <g>
+            <path d="M32,50 L30,28 L48,42 Z" fill="#f6ece2" stroke="#5a4580" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M34,46 L33,34 L43,42 Z" fill="#ffb3d9"/>
+            <path d="M58,42 L70,26 L72,48 Z" fill="#f6ece2" stroke="#5a4580" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M62,43 L69,33 L70,46 Z" fill="#ffb3d9"/>
+            <ellipse cx="50" cy="64" rx="26" ry="22" fill="#f6ece2" stroke="#5a4580" stroke-width="3"/>
+            <path d="M58,46 Q62,52 66,47" fill="none" stroke="#f2c49b" stroke-width="5" stroke-linecap="round"/>
+            <!-- closed sleepy eyes -->
+            <path d="M36,64 Q41,69 46,64" fill="none" stroke="#3d2a5e" stroke-width="3" stroke-linecap="round"/>
+            <path d="M54,64 Q59,69 64,64" fill="none" stroke="#3d2a5e" stroke-width="3" stroke-linecap="round"/>
+            <path d="M47,71 L53,71 L50,74 Z" fill="#ff8fc8"/>
+            <ellipse cx="34" cy="72" rx="5" ry="3" fill="#ffb3d9" opacity=".8"/>
+            <ellipse cx="66" cy="72" rx="5" ry="3" fill="#ffb3d9" opacity=".8"/>
+            <!-- front paw under the chin -->
+            <ellipse cx="62" cy="84" rx="12" ry="6" fill="#f6ece2" stroke="#5a4580" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+      <svg class="floor-item crate" viewBox="0 0 130 120" width="130" height="120" aria-hidden="true"><g transform="translate(14,8) scale(.9)"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="16" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><circle cx="20" cy="46" r="19" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><path d="M4,48 A16,16 0 0 0 36,48 Z" fill="#ff8fc8"/><rect x="8" y="36" width="4" height="10" rx="2" fill="#fff" opacity=".85"/></g><g transform="translate(46,0)"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="7" y="20" width="26" height="48" rx="7" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="10" y="38" width="20" height="27" rx="5" fill="#6fd3ff"/><rect x="11" y="25" width="4" height="16" rx="2" fill="#fff" opacity=".85"/></g><g transform="translate(80,12) scale(.85)"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><path d="M14,9 L26,9 L26,30 L37,62 Q38,68 32,68 L8,68 Q2,68 3,62 L14,30 Z" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><path d="M9,46 L31,46 L35,62 Q35,65 32,65 L8,65 Q5,65 5,62 Z" fill="#7be0a2"/><rect x="15" y="18" width="4" height="12" rx="2" fill="#fff" opacity=".85"/></g><rect x="5" y="52" width="120" height="64" rx="4" fill="#c08a58" stroke="#5e3a1f" stroke-width="4"/><line x1="5" y1="73" x2="125" y2="73" stroke="#5e3a1f" stroke-width="3"/><line x1="5" y1="94" x2="125" y2="94" stroke="#5e3a1f" stroke-width="3"/><rect x="5" y="52" width="16" height="64" fill="#a87447" stroke="#5e3a1f" stroke-width="4"/><rect x="109" y="52" width="16" height="64" fill="#a87447" stroke="#5e3a1f" stroke-width="4"/></svg>
+      <svg class="floor-item books" viewBox="0 -8 110 88" width="110" height="88" aria-hidden="true"><rect x="4" y="58" width="96" height="18" rx="3" fill="#9b7bff" stroke="#3d2a5e" stroke-width="3"/><line x1="12" y1="67" x2="92" y2="67" stroke="#fff" stroke-width="2" opacity=".6"/><rect x="14" y="40" width="84" height="18" rx="3" fill="#ff8fc8" stroke="#3d2a5e" stroke-width="3"/><line x1="22" y1="49" x2="90" y2="49" stroke="#fff" stroke-width="2" opacity=".6"/><rect x="8" y="22" width="80" height="18" rx="3" fill="#ffd166" stroke="#3d2a5e" stroke-width="3" transform="rotate(-4 48 31)"/><path d="M64,22 L64,6 L74,6 L74,22 Z" fill="#fff6e0" stroke="#3d2a5e" stroke-width="2.5"/><path d="M69,-6 Q75,1 69,5 Q63,1 69,-6 Z" fill="#ffd166" stroke="#ff9f68" stroke-width="2"/></svg>
+      <svg class="floor-item spill" viewBox="0 0 150 60" width="150" height="60" aria-hidden="true"><ellipse cx="96" cy="46" rx="44" ry="10" fill="#ff8fc8" opacity=".7"/><ellipse cx="86" cy="44" rx="14" ry="4" fill="#fff" opacity=".5"/><g transform="translate(74,40) rotate(-100) scale(.7)"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="16" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><circle cx="20" cy="46" r="19" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><path d="M4,48 A16,16 0 0 0 36,48 Z" fill="#ff8fc8"/><rect x="8" y="36" width="4" height="10" rx="2" fill="#fff" opacity=".85"/></g><g transform="translate(6,6) scale(.75)"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="15" y="9" width="10" height="14" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="5" y="22" width="30" height="46" rx="5" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="8" y="34" width="24" height="31" rx="3" fill="#ffd166"/><rect x="10" y="40" width="20" height="12" rx="2" fill="#fffbe8" stroke="#5a4580" stroke-width="1.5"/></g></svg>
+      <div class="pot">
+        <div id="cauldron">
+          <div id="liquid"></div>
+        </div>
+        <div class="cauldron-legs" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+      <div class="under">
+        <p id="inPot">Add 2 or 3 ingredients</p>
+        <div class="buttons">
+          <button id="mixBtn" disabled>Mix!</button>
+          <button id="emptyBtn">Empty</button>
+        </div>
+      </div>
+
+      <div id="result" hidden>
+        <div id="potionBottle"></div>
+        <h2 id="potionName"></h2>
+        <p id="potionText"></p>
+        <button id="feedBtn">Feed her! 🥄</button>
+      </div>
+    </div>
+
+    <!-- ...and the monster's enclosure -->
+    <div class="monster-area">
+      <svg class="floor-item stool" viewBox="0 0 100 130" width="100" height="130" aria-hidden="true"><g stroke="#5e3a1f" stroke-width="7" stroke-linecap="round"><line x1="24" y1="62" x2="14" y2="124"/><line x1="76" y1="62" x2="86" y2="124"/><line x1="50" y1="66" x2="50" y2="126"/></g><line x1="20" y1="100" x2="80" y2="100" stroke="#5e3a1f" stroke-width="5"/><ellipse cx="50" cy="60" rx="44" ry="12" fill="#c08a58" stroke="#5e3a1f" stroke-width="4"/><rect x="26" y="18" width="16" height="40" rx="3" fill="#fff6e0" stroke="#3d2a5e" stroke-width="2.5"/><path d="M34,2 Q41,11 34,16 Q27,11 34,2 Z" fill="#ffd166" stroke="#ff9f68" stroke-width="2"/><g transform="translate(50,14) scale(.62)"><rect x="14" y="2" width="12" height="9" rx="2" fill="#c98d5a" stroke="#7a4f2c" stroke-width="2"/><rect x="13" y="9" width="14" height="59" rx="7" fill="#f6f1ff" stroke="#5a4580" stroke-width="2.5"/><rect x="15.5" y="36" width="9" height="29" rx="4.5" fill="#c58bff"/><rect x="16" y="14" width="4" height="14" rx="2" fill="#fff" opacity=".85"/></g></svg>
+      <svg class="floor-item plant" viewBox="0 0 120 170" width="120" height="170" aria-hidden="true"><g stroke="#2f6b4a" stroke-width="3"><ellipse cx="38" cy="58" rx="16" ry="34" fill="#7be0a2" transform="rotate(-35 38 58)"/><ellipse cx="82" cy="54" rx="16" ry="34" fill="#7be0a2" transform="rotate(35 82 54)"/><ellipse cx="60" cy="38" rx="15" ry="36" fill="#5fcf8c"/><ellipse cx="28" cy="92" rx="13" ry="26" fill="#5fcf8c" transform="rotate(-62 28 92)"/><ellipse cx="92" cy="90" rx="13" ry="26" fill="#5fcf8c" transform="rotate(62 92 90)"/></g><path d="M24,100 L96,100 L86,166 L34,166 Z" fill="#ffb3d9" stroke="#8a3d6b" stroke-width="4" stroke-linejoin="round"/><rect x="18" y="96" width="84" height="16" rx="5" fill="#ff8fc8" stroke="#8a3d6b" stroke-width="4"/></svg>
+      <div class="enclosure">
+        <div class="enc-cap" aria-hidden="true"></div>
+        <div class="stage">
+        <div id="bubble" hidden></div>
+        <div id="fxLayer"></div>
+
+        <div id="monster">
+          <div class="size"><div class="bob"><div class="shake"><div class="glow"><div class="hue">
+            <svg viewBox="0 0 260 260" width="250" height="250" aria-label="Lina's cute purple monster">
+              <defs>
+                <linearGradient id="galaxy" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#3b1f7a"/>
+                  <stop offset="0.5" stop-color="#6a3fd1"/>
+                  <stop offset="1" stop-color="#1f2f8a"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Wings (behind everything) -->
+              <g class="part wings" stroke="#4a3470" stroke-width="5" stroke-linejoin="round">
+                <path class="wing-l" d="M72 178 C 12 124, -20 172, 10 194 C -10 216, 32 232, 70 208 Z" fill="#e0c8ff"/>
+                <path class="wing-r" d="M178 178 C 238 124, 270 172, 240 194 C 260 216, 218 232, 180 208 Z" fill="#e0c8ff"/>
+              </g>
+
+              <!-- Tail: chunky and pink, ending in a fin -->
+              <g class="tail" stroke-linejoin="round">
+                <path d="M234 186 C 222 168, 220 150, 232 144 C 238 158, 242 166, 244 172 C 248 160, 256 148, 268 150 C 268 166, 258 182, 242 190 Z"
+                      fill="#ff9ec9" stroke="#4a3470" stroke-width="5"/>
+                <path d="M236 178 L 233 158 M243 180 L 256 162" stroke="#f07fb2" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <path d="M168 222 C 206 230, 232 214, 238 186"
+                      fill="none" stroke="#4a3470" stroke-width="30" stroke-linecap="round"/>
+                <path d="M168 222 C 206 230, 232 214, 238 186"
+                      fill="none" stroke="#ffb3d9" stroke-width="21" stroke-linecap="round"/>
+                <path d="M210 212 l 2.6 5.4 5.8 0.7 -4.3 4 1.2 5.7 -5.3 -2.9 -5.3 2.9 1.2 -5.7 -4.3 -4 5.8 -0.7 Z"
+                      fill="#fff3a8" stroke="#e0b84d" stroke-width="1.5"/>
+              </g>
+
+              <!-- Body (sitting) -->
+              <ellipse class="body-fill" cx="125" cy="192" rx="70" ry="58" fill="#c9a7ff" stroke="#4a3470" stroke-width="5"/>
+              <ellipse cx="125" cy="202" rx="42" ry="40" fill="#efe3ff"/>
+
+              <!-- Galaxy stars on the body (Dream Elixir) -->
+              <g class="part galaxy-stars" fill="#fff">
+                <circle cx="78" cy="180" r="2.2"/><circle cx="172" cy="172" r="2"/><circle cx="160" cy="215" r="1.8"/>
+              </g>
+
+              <!-- Toad spots on the body -->
+              <g class="part spots" fill="#8fd694">
+                <circle cx="76" cy="200" r="8"/><circle cx="176" cy="198" r="7"/>
+              </g>
+
+              <!-- Cactus spikes on the body -->
+              <g class="part spikes" fill="#7fc96b" stroke="#4a3470" stroke-width="3" stroke-linejoin="round">
+                <path d="M58 182 L 34 176 L 56 198 Z"/><path d="M192 182 L 216 176 L 194 198 Z"/>
+              </g>
+
+              <!-- Arms resting on the belly -->
+              <g fill="#b99af5" stroke="#4a3470" stroke-width="5">
+                <ellipse cx="86" cy="184" rx="14" ry="24" transform="rotate(-25 86 184)"/>
+                <ellipse cx="164" cy="184" rx="14" ry="24" transform="rotate(25 164 184)"/>
+              </g>
+
+              <!-- Feet with pink toe beans -->
+              <g stroke="#4a3470" stroke-width="5">
+                <ellipse cx="80" cy="234" rx="30" ry="22" fill="#b99af5"/>
+                <ellipse cx="170" cy="234" rx="30" ry="22" fill="#b99af5"/>
+              </g>
+              <g fill="#ffb3d9">
+                <ellipse cx="80" cy="238" rx="10" ry="8"/>
+                <circle cx="66" cy="226" r="4.5"/><circle cx="80" cy="222" r="4.5"/><circle cx="94" cy="226" r="4.5"/>
+                <ellipse cx="170" cy="238" rx="10" ry="8"/>
+                <circle cx="156" cy="226" r="4.5"/><circle cx="170" cy="222" r="4.5"/><circle cx="184" cy="226" r="4.5"/>
+              </g>
+
+              <!-- Little curved horns on top -->
+              <g fill="#efe3ff" stroke="#4a3470" stroke-width="5" stroke-linejoin="round">
+                <path d="M84 50 C 74 28, 82 8, 96 10 C 98 24, 102 36, 106 44 Z"/>
+                <path d="M166 50 C 176 28, 168 8, 154 10 C 152 24, 148 36, 144 44 Z"/>
+              </g>
+
+              <!-- Webbed fin-ears on the sides -->
+              <g stroke="#4a3470" stroke-width="5" stroke-linejoin="round">
+                <path d="M64 70 L 20 52 L 32 78 L 6 92 L 32 104 L 18 128 L 64 116 Z" fill="#ffc6e3"/>
+                <path d="M186 70 L 230 52 L 218 78 L 244 92 L 218 104 L 232 128 L 186 116 Z" fill="#ffc6e3"/>
+              </g>
+              <g stroke="#f07fb2" stroke-width="3" stroke-linecap="round" fill="none">
+                <path d="M60 80 L 26 60 M58 93 L 14 92 M60 106 L 26 122"/>
+                <path d="M190 80 L 224 60 M192 93 L 236 92 M190 106 L 224 122"/>
+              </g>
+
+              <!-- Big round head -->
+              <circle class="body-fill" cx="125" cy="98" r="70" fill="#c9a7ff" stroke="#4a3470" stroke-width="5"/>
+
+              <!-- Bow on her right horn -->
+              <g class="bow" transform="translate(-4 -20) rotate(-15 166 40)" stroke="#4a3470" stroke-width="3.5" stroke-linejoin="round">
+                <path d="M162 44 L 152 62 L 160 59 L 162 66 Z" fill="#ff7ab8"/>
+                <path d="M170 44 L 180 62 L 172 59 L 170 66 Z" fill="#ff7ab8"/>
+                <path d="M166 40 C 150 26, 140 44, 148 52 C 155 58, 163 50, 166 40 Z" fill="#ff9ec9"/>
+                <path d="M166 40 C 182 26, 192 44, 184 52 C 177 58, 169 50, 166 40 Z" fill="#ff9ec9"/>
+                <circle cx="166" cy="42" r="6" fill="#ff7ab8"/>
+              </g>
+
+              <!-- Galaxy stars on the head -->
+              <g class="part galaxy-stars" fill="#fff">
+                <circle cx="92" cy="58" r="2"/><circle cx="160" cy="62" r="2.5"/><circle cx="70" cy="100" r="1.6"/><circle cx="182" cy="104" r="1.8"/>
+              </g>
+
+              <!-- Toad spots on the head -->
+              <g class="part spots" fill="#8fd694">
+                <circle cx="168" cy="60" r="7"/><circle cx="82" cy="62" r="5"/>
+              </g>
+
+              <!-- Cactus spikes on the head -->
+              <g class="part spikes" fill="#7fc96b" stroke="#4a3470" stroke-width="3" stroke-linejoin="round">
+                <path d="M57 92 L 32 84 L 56 110 Z"/><path d="M193 92 L 218 84 L 194 110 Z"/>
+              </g>
+
+              <!-- Cheeks -->
+              <ellipse class="cheek" cx="70" cy="124" rx="13" ry="8" fill="#ffb3d9" opacity="0.85"/>
+              <ellipse class="cheek" cx="180" cy="124" rx="13" ry="8" fill="#ffb3d9" opacity="0.85"/>
+
+              <!-- Big shiny eyes -->
+              <g class="eyes">
+                <circle cx="88" cy="92" r="23" fill="#e8d9ff"/>
+                <circle cx="162" cy="92" r="23" fill="#e8d9ff"/>
+                <circle cx="89" cy="94" r="17" fill="#2e1f4a"/>
+                <circle cx="161" cy="94" r="17" fill="#2e1f4a"/>
+                <circle cx="95" cy="87" r="6" fill="#fff"/>
+                <circle cx="167" cy="87" r="6" fill="#fff"/>
+                <circle cx="83" cy="100" r="2.8" fill="#fff"/>
+                <circle cx="155" cy="100" r="2.8" fill="#fff"/>
+                <!-- Eyelashes (three on the outer top of each eye) -->
+                <g stroke="#4a3470" stroke-width="4.5" stroke-linecap="round" fill="none">
+                  <path d="M66.4 84.1 Q 58 84 53.2 79.3 M71.7 75.7 Q 64 72 61.8 65.8 M80.1 70.4 Q 75 64 75.3 57.2"/>
+                  <path d="M183.6 84.1 Q 192 84 196.8 79.3 M178.3 75.7 Q 186 72 188.2 65.8 M169.9 70.4 Q 175 64 174.7 57.2"/>
+                </g>
+              </g>
+
+              <!-- Spider eyes (extra), on the forehead -->
+              <g class="part extra-eyes">
+                <circle cx="106" cy="54" r="7" fill="#fff" stroke="#4a3470" stroke-width="2"/><circle cx="107" cy="55" r="4" fill="#2e1f4a"/>
+                <circle cx="125" cy="47" r="8" fill="#fff" stroke="#4a3470" stroke-width="2"/><circle cx="126" cy="48" r="4.5" fill="#2e1f4a"/>
+                <circle cx="144" cy="54" r="7" fill="#fff" stroke="#4a3470" stroke-width="2"/><circle cx="145" cy="55" r="4" fill="#2e1f4a"/>
+              </g>
+
+              <!-- Snout -->
+              <ellipse cx="125" cy="128" rx="36" ry="25" fill="#efe3ff" stroke="#4a3470" stroke-width="4"/>
+              <ellipse cx="114" cy="118" rx="3" ry="4" fill="#4a3470" transform="rotate(-20 114 118)"/>
+              <ellipse cx="136" cy="118" rx="3" ry="4" fill="#4a3470" transform="rotate(20 136 118)"/>
+
+              <!-- Mouths: a toothy grin (from Lina's drawing) -->
+              <g class="mouth-smile">
+                <path d="M100 132 Q 125 148 150 132" fill="none" stroke="#4a3470" stroke-width="4" stroke-linecap="round"/>
+                <g fill="#fff" stroke="#4a3470" stroke-width="2" stroke-linejoin="round">
+                  <path d="M107 137 L 115 140 L 110 147 Z"/>
+                  <path d="M118 140.5 L 126 141 L 122 148 Z"/>
+                  <path d="M128 141 L 136 140 L 132 148 Z"/>
+                  <path d="M139 139.5 L 146 136 L 143 145 Z"/>
+                </g>
+              </g>
+              <ellipse class="part mouth-scream" cx="125" cy="138" rx="13" ry="12" fill="#4a3470"/>
+
+              <!-- Unicorn horn -->
+              <g class="part horn">
+                <path d="M115 32 L 125 -22 L 135 32 Z" fill="#ffe680" stroke="#c99a2e" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M117 20 L 132 14 M119 5 L 130 0 M121 -9 L 128 -12" stroke="#ff9ec9" stroke-width="3"/>
+              </g>
+
+              <!-- Witch hat -->
+              <g class="part hat" stroke="#2e1a55" stroke-width="4" stroke-linejoin="round">
+                <path d="M88 36 L 132 -44 L 162 36 Z" fill="#4a2f80"/>
+                <ellipse cx="125" cy="36" rx="64" ry="11" fill="#4a2f80"/>
+                <rect x="98" y="18" width="58" height="10" fill="#ffb3d9" stroke="none"/>
+              </g>
+            </svg>
+          </div></div></div></div></div>
+        </div>
+        </div>
+        <div class="enc-base">TEST SUBJECT ♥</div>
+      </div>
+      <div class="under"><p id="status">Mix a potion and feed it to her!</p></div>
+    </div>
+
+  </div>
+
+  <!-- Little pop-up message -->
+  <div id="toast" hidden></div>
+
+  <!-- The Potion Book -->
+  <div id="bookModal" hidden>
+    <div class="book">
+      <button id="closeBook" class="close" aria-label="Close">✕</button>
+      <h2>📖 Dr. Lina's Potion Book</h2>
+      <p id="bookStats"></p>
+
+      <h3>✨ Secret recipes</h3>
+      <div id="secretList" class="book-list"></div>
+
+      <h3>🧪 Every potion you've found</h3>
+      <p class="tip">Tap a potion to brew it again.</p>
+      <div id="foundList" class="book-list"></div>
+
+      <button id="resetBook" class="reset">Start over</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
